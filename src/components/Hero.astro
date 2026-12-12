@@ -1,47 +1,101 @@
 ---
-const personalImageAlt = "Jean Achamizo"
-import Badge from "@/components/Badge.astro"
-import LinkedInIcon from "@/components/icons/LinkedIn.astro"
-import MailIcon from "@/components/icons/Mail.astro"
-import SocialPill from "@/components/SocialPill.astro"
+import { profile } from "@/profile"
+import Mail from "./icons/Mail.astro"
+import GitHub from "./icons/GitHub.astro"
+import LinkedIn from "./icons/LinkedIn.astro"
+import Stack from "./Stack.astro"
 ---
 
-<div class="max-w-xl">
-  <div class="flex gap-4 mb-4">
-    <img
-      class="rounded-full shadow-lg size-16"
-      src="/jean-img.webp"
-      alt={personalImageAlt}
-    />
-    <a
-      href="https://linkedin.com/in/jean-achamizo"
-      target="_blank"
-      rel="noopener"
-      class="flex items-center transition md:justify-center md:hover:scale-105"
-    >
-      <Badge>Disponible para trabajar</Badge>
-    </a>
+<div class="hero">
+  <div class="intro">
+    <div class="location">
+      <img width="44" height="44" alt="" src="/jean-img.webp" />
+      <span class="status">Abierto a oportunidades</span>
+      <span>Lima, Perú</span>
+    </div>
+    <h1>{profile.name}</h1>
+    <p class="role">Backend Engineer</p>
+    <p class="summary">
+      Desarrollo APIs REST con <strong>Python y FastAPI</strong> y optimizo consultas <strong>SQL</strong>.
+      En CloudAPPi LATAM estoy a cargo del módulo de microservicios de ApiQuality,
+      donde trabajo con NestJS y PostgreSQL.
+    </p>
+    <nav aria-label="Contacto y perfiles">
+      <a href={`mailto:${profile.email}`} class="primary"><Mail /> Contáctame</a>
+      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><LinkedIn /> LinkedIn</a>
+      <a href={profile.github} target="_blank" rel="noopener noreferrer"><GitHub /> GitHub</a>
+    </nav>
   </div>
-  <h1
-    class="text-4xl font-bold tracking-tight text-gray-800 sm:text-5xl dark:text-white"
-  >
-    Hey, Jean Carlos
-  </h1>
-  <p
-    class="mt-6 text-xl text-gray-800 dark:[&>strong]:text-yellow-200 [&>strong]:text-yellow-500 [&>strong]:font-semibold dark:text-gray-300"
-  >
-  Apasionado por el desarrollo backend.  <strong
-      >Estoy familiarizado con arquitecturas de software y patrones de diseño.</strong
-    > Tengo conocimiento en la construcción de aplicaciones utilizando Java (Spring Boot) y C# (.NET Framework).
-  </p>
-  <nav class="flex flex-wrap gap-4 mt-8">
-    <SocialPill href="mailto:jeanachamizo07@gmail.com">
-      <MailIcon class="size-4" />
-      Contáctame
-    </SocialPill>
-    <SocialPill href="https://linkedin.com/in/jean-achamizo">
-      <LinkedInIcon class="size-4" />
-      LinkedIn
-    </SocialPill>
-  </nav>
+  <div class="art"><Stack /></div>
 </div>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.23fr 1fr;
+    align-items: center;
+    padding: clamp(3.5rem, 6.3vw, 5.8rem) 0;
+  }
+  .location { display: flex; gap: .85rem; align-items: center; font-size: .88rem; color: var(--muted); }
+  .location img { border-radius: 50%; height: 2.75rem; width: 2.75rem; object-fit: cover; box-shadow: 0 0 0 3px var(--paper); }
+  .status { color: var(--text); font-weight: 550; display: flex; align-items: center; gap: .6rem; }
+  .status::before {
+    content: "";
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 13%, transparent);
+  }
+  .status::after { content: ""; margin-left: .25rem; height: 1em; border-right: 1px solid var(--line); }
+  h1 {
+    margin: 1.5rem 0 .65rem;
+    max-width: 10ch;
+    font-size: clamp(4rem, 6.9vw, 5.9rem);
+    font-weight: 760;
+    letter-spacing: -.05em;
+    line-height: .99;
+  }
+  .role { font-size: clamp(1.8rem, 2.8vw, 2.3rem); color: var(--accent); line-height: 1.32; font-weight: 600; letter-spacing: -.04em; }
+  .summary { max-width: 33rem; font-size: 1.12rem; margin: 1.2rem 0 1.8rem; }
+  .art { width: 108%; margin-left: -4%; }
+  nav, a { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+  a {
+    gap: .5rem;
+    line-height: 1;
+    padding: .76rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: .8rem;
+    font-weight: 560;
+    font-size: .94rem;
+    background: var(--paper);
+  }
+  a :global(svg) { width: 1.25rem; height: 1.25rem; }
+  a:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .primary { color: white; border-color: transparent; background: #5941d7; box-shadow: 0 5px 14px #5941d724; }
+  .primary:hover { color: white; background: #4732b6; }
+  @media (max-width: 920px) {
+    .hero { grid-template-columns: 1.35fr 1fr; }
+    .summary { font-size: 1rem; }
+    nav { gap: .5rem; }
+    a { padding-inline: .85rem; }
+  }
+  @media (max-width: 760px) {
+    .hero { display: block; padding: 2.7rem 0; }
+    .art { display: none; }
+    h1 { font-size: clamp(3.25rem, 13vw, 4.5rem); }
+    .location { font-size: .78rem; gap: .65rem; }
+    nav { gap: .4rem; }
+    a { font-size: .84rem; padding: .75rem .65rem; gap: .3rem; }
+    a :global(svg) { width: 1.06rem; height: 1.06rem; }
+  }
+  @media (max-width: 375px) {
+    nav a:not(.primary) { padding-inline: .38rem; }
+    .location { gap: .5rem; font-size: .74rem; }
+    .location img { width: 2rem; height: 2rem; }
+  }
+  @media (max-width: 350px) {
+    nav a:not(.primary) :global(svg) { display: none; }
+  }
+</style>

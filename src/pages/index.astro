@@ -1,51 +1,29 @@
 ---
 import Layout from "@/layouts/Layout.astro"
-
 import AboutMe from "@/components/AboutMe.astro"
-import Briefcase from "@/components/icons/Briefcase.astro"
-import CodeIcon from "@/components/icons/Code.astro"
 import Experience from "@/components/Experience.astro"
-import ProfileCheck from "@/components/icons/ProfileCheck.astro"
 import Projects from "@/components/Projects.astro"
-import SectionContainer from "@/components/SectionContainer.astro"
 import Hero from "@/components/Hero.astro"
-import TitleSection from "@/components/TitleSection.astro"
+import { profile } from "@/profile"
 ---
 
 <Layout
-  title="Porfolio de Jean Carlos - Desarrollador y Programador Web"
-  description="Contrata a Jean Carlos para crear tu aplicación web o móvil. Desarrollador Web."
+  title={`${profile.name} · Backend Engineer`}
+  description="Portafolio de Jean Carlos Achamizo, desarrollador backend en Lima, Perú. APIs REST con Python y FastAPI, microservicios con NestJS y bases de datos SQL."
 >
-  <main class="px-4">
-    <SectionContainer class="py-16 md:py-36">
-      <Hero>
-      </slot>
-    </Hero>
-    </SectionContainer>
-    <div class="space-y-24">
-    <SectionContainer id="experiencia">
-      <TitleSection>
-        <Briefcase class="size-8" />
-        Experiencia laboral
-      </TitleSection>
+  <main id="inicio" class="wrap">
+    <Hero />
+    <section id="experiencia" aria-labelledby="titulo-experiencia">
+      <h2 id="titulo-experiencia">Experiencia laboral</h2>
       <Experience />
-    </SectionContainer>
-
-    <SectionContainer id="proyectos">
-      <TitleSection>
-        <CodeIcon class="size-7" />
-        Proyectos
-      </TitleSection>
+    </section>
+    <section id="proyectos" aria-labelledby="titulo-proyectos">
+      <h2 id="titulo-proyectos">Proyectos</h2>
       <Projects />
-    </SectionContainer>
-
-    <SectionContainer id="sobre-mi">
-      <TitleSection>
-        <ProfileCheck class="size-8" />
-        Sobre mí
-      </TitleSection>
+    </section>
+    <section id="sobre-mi" aria-labelledby="titulo-sobre-mi">
+      <h2 id="titulo-sobre-mi">Sobre mí</h2>
       <AboutMe />
-    </SectionContainer>
-  </div>
+    </section>
   </main>
 </Layout>

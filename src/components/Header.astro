@@ -1,110 +1,48 @@
 ---
 import ThemeToggle from "./ThemeToggle.astro"
-
-const navItems = [
-  {
-    title: "Experiencia",
-    label: "experiencia",
-    url: "/#experiencia",
-  },
-  {
-    title: "Proyectos",
-    label: "proyectos",
-    url: "/#proyectos",
-  },
-  {
-    title: "Sobre mí",
-    label: "sobre-mi",
-    url: "/#sobre-mi",
-  },
-  {
-    title: "Contacto",
-    label: "contacto",
-    url: "mailto:miduga@gmail.com",
-  },
-]
+import { profile } from "@/profile"
 ---
 
-<header
-  class="fixed top-0 z-10 flex items-center justify-center w-full mx-auto mt-2"
->
-  <nav
-    class="flex px-3 text-sm font-medium rounded-full text-gray-600 dark:text-gray-200 justify-center items-center"
-  >
-    {
-      navItems.map((link) => (
-        <a
-          class="relative block px-2 py-2 transition hover:text-blue-500 dark:hover:text-blue-500"
-          aria-label={link.label}
-          href={link.url}
-        >
-          {link.title}
-        </a>
-      ))
-    }
+<header>
+  <div class="wrap">
+    <a href="/#inicio" class="brand" aria-label={`${profile.name}, inicio`}>
+      JA<span>.</span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <a href="/#experiencia">Experiencia</a>
+      <a href="/#proyectos">Proyectos</a>
+      <a href="/#sobre-mi">Sobre mí</a>
+      <a href={`mailto:${profile.email}`} class="contact">Contacto <span aria-hidden="true">↗</span></a>
+    </nav>
     <ThemeToggle />
-  </nav>
+  </div>
 </header>
 
-<script>
-  document.addEventListener("astro:page-load", () => {
-    const sections = document.querySelectorAll("section")
-    const navItems = document.querySelectorAll("header nav a")
-
-    const callback = (entries: any[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navItems.forEach((item) => {
-            if (item.getAttribute("aria-label") == entry.target.id) {
-              item.classList.add("text-blue-500")
-            } else {
-              item.classList.remove("text-blue-500")
-            }
-          })
-        }
-      })
-    }
-
-    const observer = new IntersectionObserver(callback, {
-      root: null,
-      rootMargin: "0px",
-      threshold: 0.3,
-    })
-
-    sections.forEach((section) => {
-      observer.observe(section)
-    })
-
-    // Cleanup function
-    document.onvisibilitychange = () => {
-      if (document.visibilityState === "hidden") {
-        observer.disconnect()
-      } else {
-        sections.forEach((section) => {
-          observer.observe(section)
-        })
-      }
-    }
-  })
-</script>
-
 <style>
-  nav {
-    animation: nav-shadown 1s linear both;
-    animation-timeline: scroll();
-    animation-range: 0 100px;
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
   }
-
-  nav {
-    @apply dark:bg-gray-800/90 bg-white/50;
+  .wrap, nav { display: flex; align-items: center; }
+  .wrap { height: 4.7rem; gap: 1.6rem; }
+  .brand { font-weight: 850; font-size: 1.9rem; letter-spacing: -.085em; }
+  .brand span, .contact span { color: var(--accent); }
+  nav { margin-left: auto; gap: clamp(1rem, 3vw, 2.3rem); color: var(--text); }
+  nav a { font-size: .94rem; font-weight: 530; padding-block: .65rem; }
+  .contact { color: var(--ink); }
+  @media (max-width: 650px) {
+    .wrap { height: 3.7rem; gap: .6rem; }
+    .brand { font-size: 1.5rem; }
+    nav { gap: clamp(.6rem, 3vw, 1rem); }
+    nav a { font-size: .82rem; }
+    .contact { display: none; }
   }
-
-  @keyframes nav-shadown {
-    0% {
-      @apply dark:bg-gray-800/0 bg-white/0;
-    }
-    to {
-      @apply shadow-lg ring-1 backdrop-blur ring-white/10;
-    }
+  @media (max-width: 355px) {
+    nav a { font-size: .73rem; }
+    .wrap { gap: .25rem; }
   }
 </style>

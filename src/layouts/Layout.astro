@@ -1,113 +1,112 @@
 ---
-import "@fontsource-variable/onest";
-
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import { ViewTransitions } from "astro:transitions";
+import "@fontsource-variable/onest"
+import Header from "@/components/Header.astro"
+import Footer from "@/components/Footer.astro"
 
 interface Props {
-  title: string;
-  description: string;
+  title: string
+  description: string
 }
 
-const { description, title } = Astro.props;
+const { description, title } = Astro.props
+const canonical = new URL(Astro.url.pathname, Astro.site)
 ---
 
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/d.svg" />
-    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
     <title>{title}</title>
-    <ViewTransitions />
+    <script is:inline>
+      let preference = "system"
+      try { preference = localStorage.getItem("theme") || "system" } catch {}
+      document.documentElement.classList.toggle("dark",
+        preference === "dark" || (preference === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches))
+    </script>
   </head>
-
-  <body class="relative text-black dark:text-white">
-    <div
-    class="absolute top-0 z-[-2] h-screen w-screen bg-neutral-950 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"
-    >
-    </div>
+  <body>
     <Header />
     <slot />
     <Footer />
-    <style is:global>
-      :root {
-        color-scheme: light dark;
-      }
-
-      html {
-        font-family: "Onest Variable", system-ui, sans-serif;
-        scroll-behavior: smooth;
-      }
-
-      body {
-        color: rgba(17, 17, 17, 0.9);
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-        overscroll-behavior: none;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-      }
-
-      @media (prefers-color-scheme: dark) {
-        body {
-          color: rgba(255, 255, 255, 0.9);
-        }
-      }
-
-      #header-nav {
-        animation: blur linear both 0.5s;
-        animation-timeline: scroll();
-        animation-range: 0 500px;
-      }
-
-      @keyframes blur {
-        to {
-          backdrop-filter: blur(20px);
-          border-width: 1px;
-          border-color: rgba(0, 0, 0);
-          padding: 0.25rem 0.75rem;
-          display: flex;
-          flex-direction: row;
-          align-items: center;
-          background-color: rgb(229, 229, 229);
-          border-radius: 9999px;
-        }
-      }
-
-      @media (prefers-color-scheme: dark) {
-        @keyframes blur {
-          from {
-            border: 0px;
-          }
-          to {
-            box-shadow:
-              0px 5px 50px -5px rgba(0, 0, 0, 0.1),
-              0px 0px 0 1px rgba(0, 0, 0, 0.3);
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(20px);
-            border-width: 1px;
-            border-color: rgba(0, 0, 0);
-            padding-left: 0.75rem;
-            padding-right: 0.75rem;
-            padding-top: 0.25rem;
-            padding-bottom: 0.25rem;
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            background-color: rgba(0, 0, 0, 0.3);
-            border-radius: 9999px;
-          }
-        }
-      }
-    </style>
   </body>
 </html>
+
+<style is:global>
+  :root {
+    --surface: #fafafd;
+    --paper: #fff;
+    --ink: #171928;
+    --text: #494e63;
+    --muted: #62657b;
+    --line: #dedfea;
+    --accent: #5941d7;
+    --soft: #edeafd;
+    --green: #16855a;
+    color-scheme: light;
+  }
+  :root.dark {
+    --surface: #10111c;
+    --paper: #1b1c2c;
+    --ink: #f6f6ff;
+    --text: #c7c9dd;
+    --muted: #a3a7be;
+    --line: #2e3046;
+    --accent: #b0a2ff;
+    --soft: #292542;
+    --green: #6eded0;
+    color-scheme: dark;
+  }
+  html {
+    scroll-padding-top: 5rem;
+    scroll-behavior: smooth;
+    background: var(--surface);
+    font-family: "Onest Variable", system-ui, sans-serif;
+    color: var(--ink);
+  }
+  body {
+    background: radial-gradient(ellipse 55% 36rem at 78% 12rem, color-mix(in srgb, var(--accent) 7%, transparent), transparent);
+  }
+  .wrap {
+    width: min(67rem, 90%);
+    margin-inline: auto;
+  }
+  main > section {
+    border-top: 1px solid var(--line);
+    padding-block: clamp(2.4rem, 5vw, 4rem);
+  }
+  main h2 {
+    font-size: clamp(1.75rem, 3vw, 2.3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.045em;
+    margin-bottom: 2.2rem;
+  }
+  main h2::after { content: "."; color: var(--accent); }
+  p { line-height: 1.65; color: var(--text); text-wrap: pretty; }
+  strong { font-weight: 630; color: var(--ink); }
+  a, button { transition: color .18s, background .18s, border-color .18s, transform .18s; }
+  a:hover, button:hover { color: var(--accent); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .tags li {
+    font-size: .8rem;
+    font-weight: 530;
+    padding: .25rem .65rem;
+    border-radius: .45rem;
+    background: var(--soft);
+    color: var(--accent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>

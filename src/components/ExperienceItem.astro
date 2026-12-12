@@ -1,57 +1,67 @@
 ---
-import LinkInline from "./LinkInline.astro"
-
 interface Props {
-  title: string
   company: string
-  description: string
-  link?: string
+  title: string
   date: string
-  tecnologias: string[]
+  projects: { name?: string; description: string }[]
+  tools: string[]
 }
-
-const { title, company, description, link, date } = Astro.props
+const { company, title, date, projects, tools } = Astro.props
 ---
 
-<div
-  class="relative mx-12 pb-12 grid before:absolute before:left-[-35px] before:block before:h-full before:border-l-2 before:border-black/20 dark:before:border-white/15 before:content-[''] md:grid-cols-5 md:gap-10 md:space-x-4]"
->
-  <div class="relative pb-12 md:col-span-2">
-    <div class="sticky top-0">
-      <span class="text-yellow-400 -left-[42px] absolute rounded-full text-5xl"
-        >&bull;</span
-      >
+<li class="job">
+  <div class="position">
+    <h3>{company}</h3>
+    <p class="role">{title}</p>
+    <p class="date">{date}</p>
+  </div>
+  <div class="details">
+    {projects.map(project => (
+      <p>
+        {project.name && <strong>{project.name}. </strong>}
+        {project.description}
+      </p>
+    ))}
+    <ul class="tags" aria-label="Tecnologías">{tools.map(tool => <li>{tool}</li>)}</ul>
+  </div>
+</li>
 
-      <h3 class="text-xl font-bold text-yellow-400">{title}</h3>
-      <h4 class="font-semibold text-xl text-gray-600 dark:text-white">{company}</h4>
-      <time class="p-0 m-0 text-sm text-gray-600/80 dark:text-white/80">{date}</time>
-    </div>
-  </div>
-  <div class="relative flex flex-col gap-2 pb-4 text-gray-600 dark:text-gray-300 md:col-span-3">
-    {description}
-    {
-      link && (
-        <LinkInline href={link}>
-          Saber más{" "}
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="w-5 icon icon-tabler icon-tabler-chevron-right"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            stroke-width="2"
-            stroke="currentColor"
-            fill="none"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <>
-              <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-              <path d="M9 6l6 6l-6 6" />
-            </>
-          </svg>
-        </LinkInline>
-      )
-    }
-  </div>
-</div>
+<style>
+  .job {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    column-gap: 3rem;
+    padding-left: 2rem;
+    margin-left: .4rem;
+  }
+  .job:not(:last-child) { padding-bottom: 3rem; }
+  .job:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .85rem;
+    height: 100%;
+    border-left: 1px solid var(--line);
+  }
+  .position::before {
+    content: "";
+    position: absolute;
+    top: .64rem;
+    left: -.32rem;
+    width: .7rem;
+    height: .7rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 5px var(--soft);
+  }
+  h3 { font-size: 1.35rem; font-weight: 680; line-height: 1.4; letter-spacing: -.035em; }
+  .role { margin-top: .2rem; color: var(--text); font-weight: 530; }
+  .date { margin-top: .35rem; font-size: .9rem; color: var(--muted); }
+  .details { display: grid; gap: 1rem; }
+  .details p { font-size: 1.04rem; }
+  @media (max-width: 760px) {
+    .job { grid-template-columns: 1fr; gap: 1rem; padding-left: 1.35rem; }
+    .details p { font-size: 1rem; }
+  }
+</style>

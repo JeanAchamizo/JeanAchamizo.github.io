@@ -1,25 +1,48 @@
 ---
 import ExperienceItem from "./ExperienceItem.astro"
-const EXPERIENCE = [
+
+const jobs = [
   {
-    date: "julio 2024",
-    title: "Programador",
-    company: "Digital Solutions ,  España",
-    description:
-      "Asistir en la integración de la API de Infojobs como un nuevo servicio para publicaciones de ofertas laborales dentro de una plataforma ATS, diseñada para optimizar y automatizar el ciclo de contratación de personal para las empresas.",
-    tecnologias: ["Java", "Spring Boot", "API REST", "MySQL"],
-      //link: "https://twitch.tv/jeanachamizo",
-  }
-  //Agregar más experiencias
+    company: "CloudAPPi LATAM",
+    title: "Desarrollador Full Stack",
+    date: "Nov 2025 – actualidad",
+    projects: [
+      {
+        name: "ApiQuality",
+        description: "Soy responsable del módulo de microservicios de esta plataforma de análisis de APIs. Conecté el servicio en NestJS con el monolito en ambos sentidos y gestiono las migraciones de PostgreSQL con TypeORM. También automaticé el procesamiento de informes de calidad y seguridad mediante webhooks y eventos.",
+      },
+      {
+        name: "Boostworker",
+        description: "Desarrollé APIs REST con Python y FastAPI para registrar entradas y salidas y consultar asistencias y vacaciones. Integré Odoo y Redis, y usé RabbitMQ para procesar imágenes y métricas de productividad en segundo plano.",
+      },
+    ],
+    tools: ["Python", "FastAPI", "RabbitMQ", "NestJS", "PostgreSQL", "TypeORM"],
+  },
+  {
+    company: "Pandero",
+    title: "Desarrollador de TI · Automatización",
+    date: "Mar 2025 – oct 2025",
+    projects: [
+      {
+        description: "Trabajé con las áreas de negocio para identificar tareas repetitivas y automatizarlas con Python y Selenium. También desarrollé herramientas internas con Java, Spring Boot y Apps Script.",
+      },
+    ],
+    tools: ["Python", "Selenium", "Java", "Spring Boot", "Apps Script"],
+  },
+  {
+    company: "Digital Solutions",
+    title: "Programador temporal",
+    date: "Jun 2024 – sep 2024",
+    projects: [
+      {
+        description: "Integré la API de InfoJobs con una plataforma de selección en C# y .NET para sincronizar vacantes y candidatos. Optimicé las consultas de SQL Server que validaban los datos del proceso.",
+      },
+    ],
+    tools: ["C#", ".NET", "SQL Server", "API REST"],
+  },
 ]
 ---
 
-<ol class="relative mt-16">
-  {
-    EXPERIENCE.map((experience) => (
-      <li class="">
-        <ExperienceItem {...experience} />
-      </li>
-    ))
-  }
+<ol>
+  {jobs.map(job => <ExperienceItem {...job} />)}
 </ol>
