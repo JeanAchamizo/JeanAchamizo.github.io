@@ -12,7 +12,7 @@ import { profile } from "@/profile"
       <a href="/#experiencia">Experiencia</a>
       <a href="/#proyectos">Proyectos</a>
       <a href="/#sobre-mi">Sobre mí</a>
-      <a href={`mailto:${profile.email}`} class="contact">Contacto <span aria-hidden="true">↗</span></a>
+      <a href="/#contacto" class="contact">Contacto</a>
     </nav>
     <ThemeToggle />
   </div>
@@ -30,7 +30,7 @@ import { profile } from "@/profile"
   .wrap, nav { display: flex; align-items: center; }
   .wrap { height: 4.7rem; gap: 1.6rem; }
   .brand { font-weight: 850; font-size: 1.9rem; letter-spacing: -.085em; }
-  .brand span, .contact span { color: var(--accent); }
+  .brand span { color: var(--accent); }
   nav { margin-left: auto; gap: clamp(1rem, 3vw, 2.3rem); color: var(--text); }
   nav a { font-size: .94rem; font-weight: 530; padding-block: .65rem; }
   .contact { color: var(--ink); }

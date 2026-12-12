@@ -1,6 +1,6 @@
 ---
 import { profile } from "@/profile"
-import Mail from "./icons/Mail.astro"
+import CopyEmail from "./CopyEmail.astro"
 import GitHub from "./icons/GitHub.astro"
 import LinkedIn from "./icons/LinkedIn.astro"
 import Stack from "./Stack.astro"
@@ -21,9 +21,11 @@ import Stack from "./Stack.astro"
       donde trabajo con NestJS y PostgreSQL.
     </p>
     <nav aria-label="Contacto y perfiles">
-      <a href={`mailto:${profile.email}`} class="primary"><Mail /> Contáctame</a>
-      <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><LinkedIn /> LinkedIn</a>
-      <a href={profile.github} target="_blank" rel="noopener noreferrer"><GitHub /> GitHub</a>
+      <CopyEmail id="contacto" />
+      <div class="social">
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><LinkedIn /> LinkedIn</a>
+        <a href={profile.github} target="_blank" rel="noopener noreferrer"><GitHub /> GitHub</a>
+      </div>
     </nav>
   </div>
   <div class="art"><Stack /></div>
@@ -58,9 +60,9 @@ import Stack from "./Stack.astro"
     line-height: .99;
   }
   .role { font-size: clamp(1.8rem, 2.8vw, 2.3rem); color: var(--accent); line-height: 1.32; font-weight: 600; letter-spacing: -.04em; }
-  .summary { max-width: 33rem; font-size: 1.12rem; margin: 1.2rem 0 1.8rem; }
+  .summary { max-width: 33rem; font-size: 1.12rem; margin: 1.2rem 0 2.15rem; }
   .art { width: 108%; margin-left: -4%; }
-  nav, a { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+  nav, .social, a { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
   a {
     gap: .5rem;
     line-height: 1;
@@ -73,12 +75,10 @@ import Stack from "./Stack.astro"
   }
   a :global(svg) { width: 1.25rem; height: 1.25rem; }
   a:hover { transform: translateY(-2px); border-color: var(--accent); }
-  .primary { color: white; border-color: transparent; background: #5941d7; box-shadow: 0 5px 14px #5941d724; }
-  .primary:hover { color: white; background: #4732b6; }
   @media (max-width: 920px) {
     .hero { grid-template-columns: 1.35fr 1fr; }
     .summary { font-size: 1rem; }
-    nav { gap: .5rem; }
+    nav, .social { gap: .65rem; }
     a { padding-inline: .85rem; }
   }
   @media (max-width: 760px) {
@@ -86,16 +86,11 @@ import Stack from "./Stack.astro"
     .art { display: none; }
     h1 { font-size: clamp(3.25rem, 13vw, 4.5rem); }
     .location { font-size: .78rem; gap: .65rem; }
-    nav { gap: .4rem; }
-    a { font-size: .84rem; padding: .75rem .65rem; gap: .3rem; }
+    a { font-size: .89rem; padding: .75rem .9rem; gap: .4rem; }
     a :global(svg) { width: 1.06rem; height: 1.06rem; }
   }
   @media (max-width: 375px) {
-    nav a:not(.primary) { padding-inline: .38rem; }
     .location { gap: .5rem; font-size: .74rem; }
     .location img { width: 2rem; height: 2rem; }
-  }
-  @media (max-width: 350px) {
-    nav a:not(.primary) :global(svg) { display: none; }
   }
 </style>

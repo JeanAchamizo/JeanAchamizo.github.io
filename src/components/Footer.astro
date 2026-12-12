@@ -1,9 +1,10 @@
 ---
 import { profile } from "@/profile"
+import CopyEmail from "./CopyEmail.astro"
 ---
 <footer class="wrap">
   <span>© {new Date().getFullYear()} {profile.name}</span>
-  <a href={`mailto:${profile.email}`}>{profile.email}</a>
+  <CopyEmail compact />
   <a href="/#inicio">Volver arriba ↑</a>
 </footer>
 <style>

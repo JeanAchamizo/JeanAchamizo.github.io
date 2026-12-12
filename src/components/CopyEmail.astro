@@ -1,0 +1,107 @@
+---
+import { profile } from "@/profile"
+interface Props {
+  id?: string
+  compact?: boolean
+}
+const { id, compact } = Astro.props
+---
+
+<div class:list={["email", { compact }]} data-copy-email>
+  <button type="button" id={id} aria-label={`Copiar correo ${profile.email}`}>
+    <span class="address">{profile.email}</span>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor"
+      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <g class="copy">
+        <rect x="8" y="8" width="13" height="13" rx="2.5" />
+        <path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1" />
+      </g>
+      <path class="check" d="m4 12 5 5L20 6" />
+    </svg>
+  </button>
+  <span class="feedback" role="status"></span>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-copy-email]").forEach(container => {
+    const button = container.querySelector("button")!
+    const address = button.querySelector<HTMLElement>(".address")!
+    const feedback = container.querySelector<HTMLElement>('[role="status"]')!
+    let reset: number
+
+    button.addEventListener("click", async () => {
+      window.clearTimeout(reset)
+      try {
+        await navigator.clipboard.writeText(address.textContent!)
+        container.classList.add("copied")
+        feedback.textContent = "¡Copiado!"
+      } catch {
+        container.classList.remove("copied")
+        window.getSelection()?.selectAllChildren(address)
+        feedback.textContent = "Copia el correo manualmente"
+      }
+      reset = window.setTimeout(() => {
+        container.classList.remove("copied")
+        feedback.textContent = ""
+      }, 2600)
+    })
+  })
+</script>
+
+<style>
+  .email { position: relative; max-width: 100%; }
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    width: 100%;
+    min-height: 2.9rem;
+    padding: .65rem 1rem;
+    border-radius: .8rem;
+    background: #5941d7;
+    color: white;
+    box-shadow: 0 5px 14px #5941d724;
+    font-size: .94rem;
+    font-weight: 560;
+    scroll-margin-top: 25vh;
+  }
+  button:hover { background: #4732b6; color: white; transform: translateY(-2px); }
+  button:target:focus { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .address { -webkit-user-select: text; user-select: text; overflow-wrap: anywhere; }
+  svg { flex-shrink: 0; }
+  .check, .copied .copy { display: none; }
+  .copied .check { display: block; }
+  .feedback {
+    position: absolute;
+    bottom: calc(100% + .32rem);
+    right: 0;
+    width: max-content;
+    max-width: 100%;
+    text-align: center;
+    border-radius: .55rem;
+    background: var(--ink);
+    color: var(--surface);
+    font-size: .83rem;
+    font-weight: 550;
+    line-height: 1.25;
+    pointer-events: none;
+  }
+  .feedback:not(:empty) { padding: .3rem .7rem; }
+  @media (hover: hover) {
+    button:is(:hover, :focus-visible) + .feedback:empty { padding: .3rem .7rem; }
+    button:is(:hover, :focus-visible) + .feedback:empty::before { content: "Copiar correo"; }
+  }
+  .compact button {
+    background: transparent;
+    color: var(--ink);
+    box-shadow: none;
+    font-size: .9rem;
+    padding-inline: 0;
+    gap: .5rem;
+  }
+  .compact button:hover { color: var(--accent); }
+  @media (max-width: 760px) {
+    button { font-size: .89rem; padding-inline: .8rem; }
+  }
+</style>
