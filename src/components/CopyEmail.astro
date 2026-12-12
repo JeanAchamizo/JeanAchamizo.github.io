@@ -8,7 +8,8 @@ const { id, compact } = Astro.props
 ---
 
 <div class:list={["email", { compact }]} data-copy-email>
-  <button type="button" id={id} aria-label={`Copiar correo ${profile.email}`}>
+  <button type="button" id={id} aria-label={`${compact ? "" : "Contáctame. "}Copiar correo ${profile.email}`}>
+    {!compact && <span class="label">Contáctame</span>}
     <span class="address">{profile.email}</span>
     <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor"
       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -20,6 +21,7 @@ const { id, compact } = Astro.props
     </svg>
   </button>
   <span class="feedback" role="status"></span>
+  <span class="hint" aria-hidden="true">{compact ? "Copiar correo" : profile.email}</span>
 </div>
 
 <script>
@@ -33,10 +35,12 @@ const { id, compact } = Astro.props
       window.clearTimeout(reset)
       try {
         await navigator.clipboard.writeText(address.textContent!)
+        container.classList.remove("manual")
         container.classList.add("copied")
         feedback.textContent = "¡Copiado!"
       } catch {
         container.classList.remove("copied")
+        container.classList.add("manual")
         window.getSelection()?.selectAllChildren(address)
         feedback.textContent = "Copia el correo manualmente"
       }
@@ -69,15 +73,16 @@ const { id, compact } = Astro.props
   button:hover { background: #4732b6; color: white; transform: translateY(-2px); }
   button:target:focus { outline: 2px solid var(--accent); outline-offset: 4px; }
   .address { -webkit-user-select: text; user-select: text; overflow-wrap: anywhere; }
+  .email:not(.compact):not(.manual) .address, .manual .label { display: none; }
   svg { flex-shrink: 0; }
   .check, .copied .copy { display: none; }
   .copied .check { display: block; }
-  .feedback {
+  .feedback, .hint {
     position: absolute;
     bottom: calc(100% + .32rem);
     right: 0;
     width: max-content;
-    max-width: 100%;
+    max-width: 90vw;
     text-align: center;
     border-radius: .55rem;
     background: var(--ink);
@@ -87,10 +92,12 @@ const { id, compact } = Astro.props
     line-height: 1.25;
     pointer-events: none;
   }
-  .feedback:not(:empty) { padding: .3rem .7rem; }
+  .hint { display: none; }
+  .email:not(.compact) .hint { left: 0; right: auto; }
+  .feedback:not(:empty), .hint { padding: .3rem .7rem; }
+  button:focus-visible + .feedback:empty + .hint { display: block; }
   @media (hover: hover) {
-    button:is(:hover, :focus-visible) + .feedback:empty { padding: .3rem .7rem; }
-    button:is(:hover, :focus-visible) + .feedback:empty::before { content: "Copiar correo"; }
+    button:hover + .feedback:empty + .hint { display: block; }
   }
   .compact button {
     background: transparent;
